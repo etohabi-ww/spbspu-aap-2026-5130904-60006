@@ -3,17 +3,18 @@
 
 #include "shape.hpp"
 
-namespace bondarenko {
+namespace bondarenko
+{
   class Rectangle : public Shape
   {
   public:
-    Rectangle(double width, double height, const point_t& pos);
+    Rectangle(double width, double height, const point_t &pos);
 
     double getArea() const override;
 
     rectangle_t getFrameRect() const override;
 
-    void move(const point_t& pos) override;
+    void move(const point_t &pos) override;
 
     void move(double dx, double dy) override;
 
@@ -24,6 +25,6 @@ namespace bondarenko {
     double height_;
     point_t pos_;
   };
-}
+} // namespace bondarenko
 
 #endif
