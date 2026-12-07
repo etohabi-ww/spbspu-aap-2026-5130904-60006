@@ -43,6 +43,8 @@ namespace bondarenko {
 
     rectangle_t getTotalFrameRect(Shape* const* shapes, std::size_t count)
     {
+      constexpr double HALF = 0.5;
+
       if (count == 0)
       {
         throw std::invalid_argument("no shapes");
