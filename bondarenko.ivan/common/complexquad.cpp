@@ -9,7 +9,7 @@ namespace bondarenko {
     {
       return {a.x - b.x, a.y - b.y};
     }
-    
+
     double cross(const point_t& a, const point_t& b)
     {
       return a.x * b.y - a.y * b.x;
@@ -79,7 +79,7 @@ namespace bondarenko {
       vertices_[3] = a;
     }
   }
-   
+
   double Complexquad::getArea() const
   {
     return triangleArea(center_, vertices_[1], vertices_[2]) +
@@ -97,7 +97,7 @@ namespace bondarenko {
     {
       minX = std::min(minX, vertex.x);
       maxX = std::max(maxX, vertex.x);
-        
+
       minY = std::min(minY, vertex.y);
       maxY = std::max(maxY, vertex.y);
     }

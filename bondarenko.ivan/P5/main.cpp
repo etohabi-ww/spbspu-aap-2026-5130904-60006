@@ -68,7 +68,7 @@ namespace bondarenko {
 
       return {right - left, top - bottom, {left+ (right - left) / 2.0, bottom + (top - bottom) / 2.0}};
     }
-    
+
     void printFrameRect(const rectangle_t& rect)
     {
       std::cout
@@ -93,7 +93,7 @@ namespace bondarenko {
 
         std::cout << "\n";
       }
-      
+
       std::cout << "Total area: " << totalArea << "\n";
 
       std::cout << "Total Frame: ";
@@ -148,6 +148,6 @@ int main()
 
     return FATAL_ERROR;
   }
-  
+
   return 0;
 }

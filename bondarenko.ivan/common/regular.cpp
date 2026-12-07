@@ -62,7 +62,7 @@ namespace bondarenko {
   {
     pos_ = pos;
   }
-  
+
   void Regular::move(double dx, double dy)
   {
     move({pos_.x + dx, pos_.y + dy});
