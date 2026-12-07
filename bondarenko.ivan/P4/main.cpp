@@ -6,78 +6,78 @@
 #include <limits>
 
 namespace bondarenko {
-const int FATAL_ERROR = 1;
+  const int FATAL_ERROR = 1;
 
-char *readLine(std::istream &input)
-{
-  size_t cap = 10;
-  size_t size = 0;
-  char *line = static_cast< char * >(std::malloc(cap));
-  if (line == nullptr) {
-    return nullptr;
-  }
+  char *readLine(std::istream &input)
+  {
+    size_t cap = 10;
+    size_t size = 0;
+    char *line = static_cast< char * >(std::malloc(cap));
+    if (line == nullptr) {
+      return nullptr;
+    }
 
-  input >> std::noskipws;
-  char ch = '0';
-  while (input >> ch && ch != '\n') {
-    if (size == cap - 1) {
-      if (cap > std::numeric_limits< size_t >::max() / 2) {
+    input >> std::noskipws;
+    char ch = '0';
+    while (input >> ch && ch != '\n') {
+      if (size == cap - 1) {
+        if (cap > std::numeric_limits< size_t >::max() / 2) {
+          std::free(line);
+          return nullptr;
+        }
+
+        const size_t newCap = cap * 2;
+        char *const expanded = static_cast< char * >(std::malloc(newCap));
+        if (expanded == nullptr) {
+          std::free(line);
+          return nullptr;
+        }
+
+        for (size_t i = 0; i < size; i++) {
+          expanded[i] = line[i];
+        }
+
         std::free(line);
-        return nullptr;
+        line = expanded;
+        cap = newCap;
       }
-
-      const size_t newCap = cap * 2;
-      char *const expanded = static_cast< char * >(std::malloc(newCap));
-      if (expanded == nullptr) {
-        std::free(line);
-        return nullptr;
-      }
-
-      for (size_t i = 0; i < size; i++) {
-        expanded[i] = line[i];
-      }
-
+      line[size++] = ch;
+    }
+    if (size == 0 && input.fail()) {
       std::free(line);
-      line = expanded;
-      cap = newCap;
+      return nullptr;
     }
-    line[size++] = ch;
+    line[size] = '\0';
+    return line;
   }
-  if (size == 0 && input.fail()) {
-    std::free(line);
-    return nullptr;
-  }
-  line[size] = '\0';
-  return line;
-}
 
-int hasRep(const char *line) noexcept
-{
-  bool seen[std::numeric_limits< unsigned char >::max() + 1] = {};
-  for (size_t i = 0; line[i] != '\0'; i++) {
-    const unsigned char ch = static_cast< unsigned char >(line[i]);
-    if (seen[ch]) {
-      return 1;
-    }
-    seen[ch] = true;
-  }
-  return 0;
-}
-
-int countDif(const char *line) noexcept
-{
-  bool seen[std::numeric_limits< unsigned char >::max() + 1] = {};
-  int count = 0;
-
-  for (size_t i = 0; line[i] != '\0'; i++) {
-    const unsigned char ch = static_cast< unsigned char >(line[i]);
-    if (std::isalpha(ch) && !seen[ch]) {
+  int hasRep(const char *line) noexcept
+  {
+    bool seen[std::numeric_limits< unsigned char >::max() + 1] = {};
+    for (size_t i = 0; line[i] != '\0'; i++) {
+      const unsigned char ch = static_cast< unsigned char >(line[i]);
+      if (seen[ch]) {
+        return 1;
+      }
       seen[ch] = true;
-      count++;
     }
+    return 0;
   }
-  return count;
-}
+
+  int countDif(const char *line) noexcept
+  {
+    bool seen[std::numeric_limits< unsigned char >::max() + 1] = {};
+    int count = 0;
+
+    for (size_t i = 0; line[i] != '\0'; i++) {
+      const unsigned char ch = static_cast< unsigned char >(line[i]);
+      if (std::isalpha(ch) && !seen[ch]) {
+        seen[ch] = true;
+        count++;
+      }
+    }
+    return count;
+  }
 }
 
 int main()
