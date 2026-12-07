@@ -5,8 +5,7 @@
 #include <iostream>
 #include <limits>
 
-namespace bondarenko
-{
+namespace bondarenko {
 const int FATAL_ERROR = 1;
 
 char *readLine(std::istream &input)
