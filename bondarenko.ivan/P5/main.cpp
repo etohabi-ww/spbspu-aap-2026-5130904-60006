@@ -1,6 +1,6 @@
-#include "rectangle.hpp"
-#include "regular.hpp"
-#include "complexquad.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/regular.hpp"
+#include "../common/complexquad.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -11,6 +11,11 @@
 
 namespace bondarenko {
   const int FATAL_ERROR = 1;
+  constexpr double RECT_WIDTH = 4.0;
+  constexpr double RECT_HEIGHT = 2.0;
+  constexpr double POLYGON_RADIUS = 2.0;
+  constexpr std::size_t POLYGON_COUNT = 3;
+  constexpr int = PRECISION = 6;
   namespace {
     void scaleShapes(Shape* const* shapes, std::size_t count, const point_t& point, double coefficient)
     {
@@ -45,28 +50,29 @@ namespace bondarenko {
 
       const rectangle_t first = shapes[0]->getFrameRect();
 
-      double left = first.pos.x - first.width / 2.0;
+      double left = first.pos.x - first.width / RECT_HEIGHT;
 
-      double right = first.pos.x + first.width / 2.0;
+      double right = first.pos.x + first.width / RECT_HEIGTH;
 
-      double bottom = first.pos.y - first.height / 2.0;
+      double bottom = first.pos.y - first.height / RECT_HEIGHT;
 
-      double top = first.pos.y + first.height / 2.0;
+      double top = first.pos.y + first.height / RECT_HEIGHT;
 
       for (std::size_t i = 1; i < count; ++i)
       {
         const rectangle_t rect = shapes[i]->getFrameRect();
 
-        left = std::min(left, rect.pos.x + rect.width / 2.0);
+        left = std::min(left, rect.pos.x - rect.width / RECT_HEIGHT);
 
-        right = std::max(right, rect.pos.x + rect.width / 2.0);
+        right = std::max(right, rect.pos.x + rect.width / RECT_HEIGHT);
 
-        bottom = std::min(bottom, rect.pos.y - rect.height / 2.0);
+        bottom = std::min(bottom, rect.pos.y - rect.height / RECT_HEIGHT);
 
-        top = std::max(top, rect.pos.y + rect.height / 2.0);
+        top = std::max(top, rect.pos.y + rect.height / RECT_HEIGHT);
       }
 
-      return {right - left, top - bottom, {left+ (right - left) / 2.0, bottom + (top - bottom) / 2.0}};
+      return {right - left, top - bottom, {left+ (right - left) / RECT_HEIGHT, bottom +
+        (top - bottom) / RECT_HEGHT}};
     }
 
     void printFrameRect(const rectangle_t& rect)
@@ -79,13 +85,13 @@ namespace bondarenko {
 
     void printShapes(Shape* const* shapes, std::size_t count)
     {
-      double totalArea = 0.0;
+      double total_area = 0.0;
 
       for (std::size_t i = 0; i < count; ++i)
       {
         const double area = shapes[i]->getArea();
 
-        totalArea += area;
+        total_area += area;
 
         std::cout << "Shape " << i + 1 << ": area=" << area << "; ";
 
@@ -94,7 +100,7 @@ namespace bondarenko {
         std::cout << "\n";
       }
 
-      std::cout << "Total area: " << totalArea << "\n";
+      std::cout << "Total area: " << total_area << "\n";
 
       std::cout << "Total Frame: ";
 
@@ -111,15 +117,21 @@ int main()
 
   try
   {
-    Rectangle rectangle(4.0, 2.0, {2.0, 1.0});
+    Rectangle rectangle(RECT_WIDTH, RECT_HEIGHT, {POLYGON_RADIUS, 1.0});
 
-    Regular regular({5.0, 0.0}, 2.0, 3);
+    Regular regular({5.0, 0.0}, POLYGON_RADIUS, POLYGON_COUNT);
 
-    Complexquad quad({0.0, 0.0}, {4.0, 4.0}, {0.0, 4.0}, {2.0, 0.0});
+    Complexquad quad({0.0, 0.0}, {RECT_WIDTH, RECT_WIDTH}, {0.0, RECT_WIDTH}, {RECT_HEIGHT, 0.0});
 
     Shape* shapes[] = {&rectangle, &regular, &quad};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+    
+    std::cout << std::fixed << std::setprecision(PRECISION);
+
+    std::cout << "Before scaling:\n";
+
+    printShapes(shapes, count);
 
     point_t point{};
     double coefficient = 0.0;
@@ -130,12 +142,6 @@ int main()
     {
       throw std::invalid_argument("wrong arguments");
     }
-
-    std::cout << std::fixed << std::setprecision(6);
-
-    std::cout << "Before scaling:\n";
-
-    printShapes(shapes, count);
 
     scaleShapes(shapes, count, point, coefficient);
 

@@ -88,22 +88,22 @@ namespace bondarenko {
 
   rectangle_t Complexquad::getFrameRect() const
   {
-    double minX = vertices_[0].x;
-    double maxX = vertices_[0].x;
-    double minY = vertices_[0].y;
-    double maxY = vertices_[0].y;
+    double min_x = vertices_[0].x;
+    double max_x = vertices_[0].x;
+    double min_Y = vertices_[0].y;
+    double max_y = vertices_[0].y;
 
     for (const point_t& vertex : vertices_)
     {
-      minX = std::min(minX, vertex.x);
-      maxX = std::max(maxX, vertex.x);
+      min_x = std::min(min_x, vertex.x);
+      max_x = std::max(max_x, vertex.x);
 
-      minY = std::min(minY, vertex.y);
-      maxY = std::max(maxY, vertex.y);
+      min_Y = std::min(min_Y, vertex.y);
+      max_y = std::max(max_y, vertex.y);
     }
 
     return {
-      maxX - minX, maxY - minY, {minX + (maxX - minX) / 2.0, minY + (maxY - minY) / 2.0}
+      max_x - min_x, max_y - min_Y, {min_x + (max_x - min_x) / 2.0, min_Y + (max_y - min_Y) / 2.0}
     };
   }
 
