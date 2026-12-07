@@ -126,7 +126,7 @@ int main()
     Shape* shapes[] = {&rectangle, &regular, &quad};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
-    
+
     std::cout << std::fixed << std::setprecision(PRECISION);
 
     std::cout << "Before scaling:\n";
