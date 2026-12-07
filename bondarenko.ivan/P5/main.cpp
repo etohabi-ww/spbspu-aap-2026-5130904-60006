@@ -15,7 +15,7 @@ namespace bondarenko {
   constexpr double RECT_HEIGHT = 2.0;
   constexpr double POLYGON_RADIUS = 2.0;
   constexpr std::size_t POLYGON_COUNT = 3;
-  constexpr int = PRECISION = 6;
+  constexpr int PRECISION = 6;
   namespace {
     void scaleShapes(Shape* const* shapes, std::size_t count, const point_t& point, double coefficient)
     {
@@ -50,29 +50,28 @@ namespace bondarenko {
 
       const rectangle_t first = shapes[0]->getFrameRect();
 
-      double left = first.pos.x - first.width / RECT_HEIGHT;
+      double left = first.pos.x - first.width * HALF;
 
-      double right = first.pos.x + first.width / RECT_HEIGTH;
+      double right = first.pos.x + first.width * HALF;
 
-      double bottom = first.pos.y - first.height / RECT_HEIGHT;
+      double bottom = first.pos.y - first.height * HALF;
 
-      double top = first.pos.y + first.height / RECT_HEIGHT;
+      double top = first.pos.y + first.height * HALF;
 
       for (std::size_t i = 1; i < count; ++i)
       {
         const rectangle_t rect = shapes[i]->getFrameRect();
 
-        left = std::min(left, rect.pos.x - rect.width / RECT_HEIGHT);
+        left = std::min(left, rect.pos.x - rect.width * HALF);
 
-        right = std::max(right, rect.pos.x + rect.width / RECT_HEIGHT);
+        right = std::max(right, rect.pos.x + rect.width * HALF);
 
-        bottom = std::min(bottom, rect.pos.y - rect.height / RECT_HEIGHT);
+        bottom = std::min(bottom, rect.pos.y - rect.height * HALF);
 
-        top = std::max(top, rect.pos.y + rect.height / RECT_HEIGHT);
+        top = std::max(top, rect.pos.y + rect.height * HALF);
       }
 
-      return {right - left, top - bottom, {left+ (right - left) / RECT_HEIGHT, bottom +
-        (top - bottom) / RECT_HEGHT}};
+      return {right - left, top - bottom, {left+ (right - left) * HALF, bottom + (top - bottom) * HALF}};
     }
 
     void printFrameRect(const rectangle_t& rect)
