@@ -4,10 +4,13 @@
 
 namespace bondarenko
 {
-  Rectangle::Rectangle(double width, double height, const point_t& pos) : width_(width), height_(height), pos_(pos)
+  Rectangle::Rectangle(double width, double height, const point_t& pos):
+    width_(width),
+    height_(height),
+    pos_(pos)
   {
     if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0 || !std::isfinite(pos_.x)
-      || !std::isfinite(pos_.y))
+        || !std::isfinite(pos_.y))
     {
       throw std::invalid_argument("invalid rectangle");
     }

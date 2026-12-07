@@ -6,7 +6,7 @@
 
 namespace bondarenko
 {
-  class Regular : public Shape
+  class Regular: public Shape
   {
   public:
     Regular(const point_t& pos, double radius, std::size_t count);

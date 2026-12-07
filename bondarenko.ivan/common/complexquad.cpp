@@ -51,8 +51,9 @@ namespace bondarenko
     }
   }
 
-  Complexquad::Complexquad(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
-    : vertices_{a, b, c, d}, center_{}
+  Complexquad::Complexquad(const point_t& a, const point_t& b, const point_t& c, const point_t& d):
+    vertices_{a, b, c, d},
+    center_{}
   {
     for (const point_t& vertex : vertices_)
     {

@@ -137,7 +137,7 @@ int main()
     double coefficient = 0.0;
 
     if (!(std::cin >> point.x >> point.y >> coefficient) || !std::isfinite(point.x) || !std::isfinite(point.y)
-      || !std::isfinite(coefficient) || coefficient <= 0.0)
+        || !std::isfinite(coefficient) || coefficient <= 0.0)
     {
       throw std::invalid_argument("wrong arguments");
     }

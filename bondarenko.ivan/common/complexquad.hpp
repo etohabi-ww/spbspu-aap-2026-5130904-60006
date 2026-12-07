@@ -5,7 +5,7 @@
 
 namespace bondarenko
 {
-  class Complexquad : public Shape
+  class Complexquad: public Shape
   {
   public:
     Complexquad(const point_t& a, const point_t& b, const point_t& c, const point_t& d);

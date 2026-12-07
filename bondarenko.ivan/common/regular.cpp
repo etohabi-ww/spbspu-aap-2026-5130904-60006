@@ -12,7 +12,10 @@ namespace bondarenko
     constexpr double HALF = 0.5;
   }
 
-  Regular::Regular(const point_t& pos, double radius, std::size_t count) : pos_(pos), radius_(radius), count_(count)
+  Regular::Regular(const point_t& pos, double radius, std::size_t count):
+    pos_(pos),
+    radius_(radius),
+    count_(count)
   {
     if (!std::isfinite(radius_) || radius_ <= 0.0 || count_ < 3 || !std::isfinite(pos_.x) || !std::isfinite(pos_.y))
     {
