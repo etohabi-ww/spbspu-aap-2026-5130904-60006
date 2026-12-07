@@ -21,18 +21,16 @@ namespace bondarenko
   namespace
   {
     constexpr double HALF = 0.5;
-    void scaleShapes(Shape *const *shapes, std::size_t count,
-                     const point_t &point, double coefficient)
+    void scaleShapes(Shape* const* shapes, std::size_t count, const point_t& point, double coefficient)
     {
-      if (!std::isfinite(point.x) || !std::isfinite(point.y) ||
-          !std::isfinite(coefficient) || coefficient <= 0.0)
+      if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(coefficient) || coefficient <= 0.0)
       {
         throw std::invalid_argument("invalid scaling argument");
       }
 
       for (std::size_t i = 0; i < count; ++i)
       {
-        Shape &shape = *shapes[i];
+        Shape& shape = *shapes[i];
 
         const point_t before = shape.getFrameRect().pos;
 
@@ -42,12 +40,11 @@ namespace bondarenko
 
         shape.scale(coefficient);
 
-        shape.move((before.x - after.x) * coefficient,
-                   (before.y - after.y) * coefficient);
+        shape.move((before.x - after.x) * coefficient, (before.y - after.y) * coefficient);
       }
     }
 
-    rectangle_t getTotalFrameRect(Shape *const *shapes, std::size_t count)
+    rectangle_t getTotalFrameRect(Shape* const* shapes, std::size_t count)
     {
       if (count == 0)
       {
@@ -77,18 +74,16 @@ namespace bondarenko
         top = std::max(top, rect.pos.y + rect.height * HALF);
       }
 
-      return {right - left,
-              top - bottom,
-              {left + (right - left) * HALF, bottom + (top - bottom) * HALF}};
+      return {right - left, top - bottom, {left + (right - left) * HALF, bottom + (top - bottom) * HALF}};
     }
 
-    void printFrameRect(const rectangle_t &rect)
+    void printFrameRect(const rectangle_t& rect)
     {
-      std::cout << "width=" << rect.width << " height=" << rect.height
-                << " center=(" << rect.pos.x << ", " << rect.pos.y << ")";
+      std::cout << "width=" << rect.width << " height=" << rect.height << " center=(" << rect.pos.x << ", "
+                << rect.pos.y << ")";
     }
 
-    void printShapes(Shape *const *shapes, std::size_t count)
+    void printShapes(Shape* const* shapes, std::size_t count)
     {
       double total_area = 0.0;
 
@@ -126,10 +121,9 @@ int main()
 
     Regular regular({POLYGON_CENTER_X, 0.0}, POLYGON_RADIUS, POLYGON_COUNT);
 
-    Complexquad quad({0.0, 0.0}, {RECT_WIDTH, RECT_WIDTH}, {0.0, RECT_WIDTH},
-                     {RECT_HEIGHT, 0.0});
+    Complexquad quad({0.0, 0.0}, {RECT_WIDTH, RECT_WIDTH}, {0.0, RECT_WIDTH}, {RECT_HEIGHT, 0.0});
 
-    Shape *shapes[] = {&rectangle, &regular, &quad};
+    Shape* shapes[] = {&rectangle, &regular, &quad};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
@@ -142,9 +136,8 @@ int main()
     point_t point{};
     double coefficient = 0.0;
 
-    if (!(std::cin >> point.x >> point.y >> coefficient) ||
-        !std::isfinite(point.x) || !std::isfinite(point.y) ||
-        !std::isfinite(coefficient) || coefficient <= 0.0)
+    if (!(std::cin >> point.x >> point.y >> coefficient) || !std::isfinite(point.x) || !std::isfinite(point.y)
+      || !std::isfinite(coefficient) || coefficient <= 0.0)
     {
       throw std::invalid_argument("wrong arguments");
     }
@@ -155,7 +148,7 @@ int main()
 
     printShapes(shapes, count);
   }
-  catch (const std::exception &error)
+  catch (const std::exception& error)
   {
     std::cerr << error.what() << "\n";
 

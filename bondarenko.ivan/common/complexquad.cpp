@@ -8,18 +8,17 @@ namespace bondarenko
   namespace
   {
     constexpr double HALF = 0.5;
-    point_t substract(const point_t &a, const point_t &b)
+    point_t substract(const point_t& a, const point_t& b)
     {
       return {a.x - b.x, a.y - b.y};
     }
 
-    double cross(const point_t &a, const point_t &b)
+    double cross(const point_t& a, const point_t& b)
     {
       return a.x * b.y - a.y * b.x;
     }
 
-    bool findIntersection(const point_t &a, const point_t &b, const point_t &c,
-                          const point_t &d, point_t &intersection)
+    bool findIntersection(const point_t& a, const point_t& b, const point_t& c, const point_t& d, point_t& intersection)
     {
       const point_t r = substract(b, a);
       const point_t s = substract(d, c);
@@ -46,17 +45,16 @@ namespace bondarenko
       return std::isfinite(intersection.x) && std::isfinite(intersection.y);
     }
 
-    double triangleArea(const point_t &a, const point_t &b, const point_t &c)
+    double triangleArea(const point_t& a, const point_t& b, const point_t& c)
     {
       return std::abs(cross(substract(b, a), substract(c, a))) * HALF;
     }
   } // namespace
 
-  Complexquad::Complexquad(const point_t &a, const point_t &b, const point_t &c,
-                           const point_t &d)
-      : vertices_{a, b, c, d}, center_{}
+  Complexquad::Complexquad(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
+    : vertices_{a, b, c, d}, center_{}
   {
-    for (const point_t &vertex : vertices_)
+    for (const point_t& vertex : vertices_)
     {
       if (!std::isfinite(vertex.x) || !std::isfinite(vertex.y))
       {
@@ -80,39 +78,36 @@ namespace bondarenko
 
   double Complexquad::getArea() const
   {
-    return triangleArea(center_, vertices_[1], vertices_[2]) +
-           triangleArea(center_, vertices_[3], vertices_[0]);
+    return triangleArea(center_, vertices_[1], vertices_[2]) + triangleArea(center_, vertices_[3], vertices_[0]);
   }
 
   rectangle_t Complexquad::getFrameRect() const
   {
     double min_x = vertices_[0].x;
     double max_x = vertices_[0].x;
-    double min_Y = vertices_[0].y;
+    double min_y = vertices_[0].y;
     double max_y = vertices_[0].y;
 
-    for (const point_t &vertex : vertices_)
+    for (const point_t& vertex : vertices_)
     {
       min_x = std::min(min_x, vertex.x);
       max_x = std::max(max_x, vertex.x);
 
-      min_Y = std::min(min_Y, vertex.y);
+      min_y = std::min(min_y, vertex.y);
       max_y = std::max(max_y, vertex.y);
     }
 
-    return {max_x - min_x,
-            max_y - min_Y,
-            {min_x + (max_x - min_x) * HALF, min_Y + (max_y - min_Y) * HALF}};
+    return {max_x - min_x, max_y - min_y, {min_x + (max_x - min_x) * HALF, min_y + (max_y - min_y) * HALF}};
   }
 
-  void Complexquad::move(const point_t &pos)
+  void Complexquad::move(const point_t& pos)
   {
     move(pos.x - center_.x, pos.y - center_.y);
   }
 
   void Complexquad::move(double dx, double dy)
   {
-    for (point_t &vertex : vertices_)
+    for (point_t& vertex : vertices_)
     {
       vertex.x += dx;
       vertex.y += dy;
@@ -129,7 +124,7 @@ namespace bondarenko
       throw std::invalid_argument("invalid coefficient");
     }
 
-    for (point_t &vertex : vertices_)
+    for (point_t& vertex : vertices_)
     {
       vertex.x = center_.x + (vertex.x - center_.x) * coefficient;
 

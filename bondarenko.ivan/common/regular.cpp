@@ -12,11 +12,9 @@ namespace bondarenko
     constexpr double HALF = 0.5;
   } // namespace
 
-  Regular::Regular(const point_t &pos, double radius, std::size_t count)
-      : pos_(pos), radius_(radius), count_(count)
+  Regular::Regular(const point_t& pos, double radius, std::size_t count) : pos_(pos), radius_(radius), count_(count)
   {
-    if (!std::isfinite(radius_) || radius_ <= 0.0 || count_ < 3 ||
-        !std::isfinite(pos_.x) || !std::isfinite(pos_.y))
+    if (!std::isfinite(radius_) || radius_ <= 0.0 || count_ < 3 || !std::isfinite(pos_.x) || !std::isfinite(pos_.y))
     {
       throw std::invalid_argument("Invalid polygon");
     }
@@ -26,14 +24,12 @@ namespace bondarenko
   {
     const double angle = FULL_ANGLE * PI * index / count_;
 
-    return {pos_.x + radius_ * std::cos(angle),
-            pos_.y + radius_ * std::sin(angle)};
+    return {pos_.x + radius_ * std::cos(angle), pos_.y + radius_ * std::sin(angle)};
   }
 
   double Regular::getArea() const
   {
-    return HALF * count_ * radius_ * radius_ *
-           std::sin(FULL_ANGLE * PI / count_);
+    return HALF * count_ * radius_ * radius_ * std::sin(FULL_ANGLE * PI / count_);
   }
 
   rectangle_t Regular::getFrameRect() const
@@ -56,14 +52,18 @@ namespace bondarenko
       max_y = std::max(max_y, vertex.y);
     }
 
-    return {max_x - min_x,
-            max_y - min_y,
-            {min_x + (max_x - min_x) * HALF, min_y + (max_y - min_y) * HALF}};
+    return {max_x - min_x, max_y - min_y, {min_x + (max_x - min_x) * HALF, min_y + (max_y - min_y) * HALF}};
   }
 
-  void Regular::move(const point_t &pos) { pos_ = pos; }
+  void Regular::move(const point_t& pos)
+  {
+    pos_ = pos;
+  }
 
-  void Regular::move(double dx, double dy) { move({pos_.x + dx, pos_.y + dy}); }
+  void Regular::move(double dx, double dy)
+  {
+    move({pos_.x + dx, pos_.y + dy});
+  }
 
   void Regular::scale(double coefficient)
   {
