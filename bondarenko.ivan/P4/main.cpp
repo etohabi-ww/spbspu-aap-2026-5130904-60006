@@ -28,7 +28,7 @@ char *readLine(std::istream &input)
       }
 
       const size_t newCap = cap * 2;
-      char *expanded = static_cast< char * >(std::malloc(newCap));
+      char *const expanded = static_cast< char * >(std::malloc(newCap));
       if (expanded == nullptr) {
         std::free(line);
         return nullptr;
@@ -44,14 +44,18 @@ char *readLine(std::istream &input)
     }
     line[size++] = ch;
   }
-  line[size] = '0';
+  if (size == 0 && input.fail()) {
+    std::free(line);
+    return nullptr;
+  }
+  line[size] = '\0';
   return line;
 }
 
 int hasRep(const char *line) noexcept
 {
   bool seen[std::numeric_limits< unsigned char >::max() + 1] = {};
-  for (size_t i = 0; line[i] != '0'; i++) {
+  for (size_t i = 0; line[i] != '\0'; i++) {
     const unsigned char ch = static_cast< unsigned char >(line[i]);
     if (seen[ch]) {
       return 1;
@@ -66,7 +70,7 @@ int countDif(const char *line) noexcept
   bool seen[std::numeric_limits< unsigned char >::max() + 1] = {};
   int count = 0;
 
-  for (size_t i = 0; line[i] != '0'; i++) {
+  for (size_t i = 0; line[i] != '\0'; i++) {
     const unsigned char ch = static_cast< unsigned char >(line[i]);
     if (std::isalpha(ch) && !seen[ch]) {
       seen[ch] = true;
@@ -79,7 +83,7 @@ int countDif(const char *line) noexcept
 
 int main()
 {
-  char *line = bondarenko::readLine(std::cin);
+  char *const line = bondarenko::readLine(std::cin);
   if (line == nullptr) {
     std::cerr << "Cannot read line\n";
     return bondarenko::FATAL_ERROR;
