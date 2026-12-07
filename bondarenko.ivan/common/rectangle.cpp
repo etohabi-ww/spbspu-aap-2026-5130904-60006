@@ -42,4 +42,4 @@ namespace bondarenko
     width_ *= coefficient;
     height_ *= coefficient;
   }
-} // namespace bondarenko
+}

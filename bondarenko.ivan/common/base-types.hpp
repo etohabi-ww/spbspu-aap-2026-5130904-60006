@@ -15,6 +15,6 @@ namespace bondarenko
     double height;
     point_t pos;
   };
-} // namespace bondarenko
+}
 
 #endif

@@ -10,7 +10,7 @@ namespace bondarenko
     const double PI = std::acos(-1.0);
     const double FULL_ANGLE = PI + PI;
     constexpr double HALF = 0.5;
-  } // namespace
+  }
 
   Regular::Regular(const point_t& pos, double radius, std::size_t count) : pos_(pos), radius_(radius), count_(count)
   {
@@ -74,4 +74,4 @@ namespace bondarenko
 
     radius_ *= coefficient;
   }
-} // namespace bondarenko
+}

@@ -20,6 +20,6 @@ namespace bondarenko
 
     virtual ~Shape() = default;
   };
-} // namespace bondarenko
+}
 
 #endif

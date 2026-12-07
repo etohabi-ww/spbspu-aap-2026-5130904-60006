@@ -49,7 +49,7 @@ namespace bondarenko
     {
       return std::abs(cross(substract(b, a), substract(c, a))) * HALF;
     }
-  } // namespace
+  }
 
   Complexquad::Complexquad(const point_t& a, const point_t& b, const point_t& c, const point_t& d)
     : vertices_{a, b, c, d}, center_{}
@@ -131,4 +131,4 @@ namespace bondarenko
       vertex.y = center_.y + (vertex.y - center_.y) * coefficient;
     }
   }
-} // namespace bondarenko
+}

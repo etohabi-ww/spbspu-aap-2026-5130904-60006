@@ -24,6 +24,6 @@ namespace bondarenko
     point_t vertices_[4];
     point_t center_;
   };
-} // namespace bondarenko
+}
 
 #endif

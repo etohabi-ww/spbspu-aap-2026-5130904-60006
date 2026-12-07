@@ -28,6 +28,6 @@ namespace bondarenko
 
     point_t getVertex(std::size_t index) const;
   };
-} // namespace bondarenko
+}
 
 #endif

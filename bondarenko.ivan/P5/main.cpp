@@ -108,8 +108,8 @@ namespace bondarenko
 
       std::cout << "\n";
     }
-  } // namespace
-} // namespace bondarenko
+  }
+}
 
 int main()
 {
